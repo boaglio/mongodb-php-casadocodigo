@@ -1,4 +1,5 @@
 <?php
+ require __DIR__ . '/seguranca.php';
  $conexao = new MongoDB\Driver\Manager("mongodb://localhost:27017");
  $query = new MongoDB\Driver\Query([]);
  $cursor = $conexao->executeQuery("test.seriados",$query);
@@ -20,8 +21,8 @@
 <?php
  foreach ($cursor as $documento) {
  	echo "<a class=\"alert alert-success\" href=\"detalhe.php?id=".
- 	      $documento->_id."\">".
- 	      $documento->nome."</a>";
+ 	      escapa($documento->_id)."\">".
+ 	      escapa($documento->nome)."</a>";
  }
  ?>
 

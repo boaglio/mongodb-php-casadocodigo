@@ -1,3 +1,7 @@
+<?php
+require __DIR__ . '/seguranca.php';
+if ($_SERVER['REQUEST_METHOD'] === 'POST') { verificaCsrf(); }
+?>
 <html>
  <head>
   <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css">
@@ -15,7 +19,7 @@
 
 function mostra($campo) {
   if (isset($campo)  ) {
-  	echo $campo;
+  	echo escapa($campo);
   }	else {
     echo '';
   }
@@ -90,13 +94,15 @@ if( isset($_POST['id']) &&("" != trim($_POST['id'])))
     </div>
     </p>
    <p>
-    <input type="hidden" name="id" value="<?php echo $id; ?>"/>
+    <input type="hidden" name="id" value="<?php echo escapa($id); ?>"/>
+   <?php echo campoCsrf(); ?>
     <input type="hidden" name="opt" value="alterar"/>
     <input class="btn btn-primary btn-lg" type="submit" value="alterar !" />
    </p>
   </form>
   <form method="post" action="detalhe.php">
-   <input type="hidden" name="id" value="<?php echo $id; ?>"/>
+   <input type="hidden" name="id" value="<?php echo escapa($id); ?>"/>
+   <?php echo campoCsrf(); ?>
    <input type="hidden" name="opt" value="remover"/>
    <input class="btn btn-primary btn-lg" type="submit" value="remover !" />
   </form>

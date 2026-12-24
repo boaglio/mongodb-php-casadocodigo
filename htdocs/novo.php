@@ -1,3 +1,7 @@
+<?php
+require __DIR__ . '/seguranca.php';
+if ($_SERVER['REQUEST_METHOD'] === 'POST') { verificaCsrf(); }
+?>
 <html>
  <head>
   <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css">
@@ -25,6 +29,7 @@ if( isset($_POST['nome']) &&("" != trim($_POST['nome'])) )
 ?>
   <div class="alert alert-success" role="alert">Novo seriado</div>
    <form method="post" action="novo.php">
+   <?php echo campoCsrf(); ?>
    <p>
     <div class="input-group">
      <span class="input-group-addon">Nome</span>
